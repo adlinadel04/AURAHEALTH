@@ -374,6 +374,37 @@
       letter-spacing: 0.5px;
     }
 
+    /* App Screenshots */
+    .screenshot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+      margin: 0.75rem 0 1rem;
+    }
+
+    .screenshot-figure {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 0.5rem;
+      text-align: center;
+    }
+
+    .screenshot-figure img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+      margin-bottom: 0.45rem;
+    }
+
+    .screenshot-figure figcaption {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--mocha-medium);
+      line-height: 1.35;
+    }
+
     /* Screenshot / Feature Strip inside Cards */
     .preview-strip {
       display: flex;
@@ -593,7 +624,7 @@
         <span class="section-tag">Progressive Coursework</span>
         <h2>Lab Submissions (Lab 1 – Lab 5)</h2>
         <p class="section-desc">
-          Each weekly lab introduced a foundational pillar of Android development, demonstrated through video walkthroughs and source code hosted on GitHub branches.
+          Each weekly lab introduced a foundational pillar of Android development, demonstrated through video walkthroughs, app screenshots, and source code hosted on GitHub branches.
         </p>
       </div>
 
@@ -622,6 +653,12 @@
                 <span class="preview-chip">Typography</span>
               </div>
               <p>Built structured screen layouts and styled visual components using Jetpack Compose composable functions.</p>
+              <div class="screenshot-grid">
+                <figure class="screenshot-figure">
+                  <img src="images/lab1.png" alt="Lab 1 UI Screen">
+                  <figcaption>Lab 1: Initial AuraHealth UI layout</figcaption>
+                </figure>
+              </div>
               <div class="reflection-box">
                 <strong>Reflection</strong>
                 In Lab 1, I learned how declarative UI in Jetpack Compose replaces traditional XML layouts with reusable Kotlin functions. Mastering Modifiers, alignment, and spacing gave me control over clean mobile screen composition.
@@ -656,6 +693,12 @@
                 <span class="preview-chip">Recomposition</span>
               </div>
               <p>Implemented interactive inputs, buttons, and dynamic UI updates driven by Compose state hoisting.</p>
+              <div class="screenshot-grid">
+                <figure class="screenshot-figure">
+                  <img src="images/lab2.png" alt="Lab 2 Interactive State Screen">
+                  <figcaption>Lab 2: Interactive state &amp; inputs</figcaption>
+                </figure>
+              </div>
               <div class="reflection-box">
                 <strong>Reflection</strong>
                 Lab 2 taught me how Compose reacts automatically to state changes using <code>remember</code> and <code>mutableStateOf</code>. Understanding recomposition made handling user input fields and interactive counters intuitive.
@@ -690,6 +733,12 @@
                 <span class="preview-chip">Color System</span>
               </div>
               <p>Applied Material 3 theming, custom color schemes, elevated cards, and cohesive visual hierarchy.</p>
+              <div class="screenshot-grid">
+                <figure class="screenshot-figure">
+                  <img src="images/lab3.png" alt="Lab 3 Material Design 3 Screen">
+                  <figcaption>Lab 3: Material Design 3 cards &amp; theme</figcaption>
+                </figure>
+              </div>
               <div class="reflection-box">
                 <strong>Reflection</strong>
                 In Lab 3, I explored how Material 3 color roles, rounded shapes, and elevation bring polish and accessibility to an app. This directly inspired the warm soft-pink, cream, and mocha aesthetic of AuraHealth.
@@ -724,6 +773,16 @@
                 <span class="preview-chip">Route Management</span>
               </div>
               <p>Structured multi-screen navigation flows with clean route definitions and seamless back-stack handling.</p>
+              <div class="screenshot-grid">
+                <figure class="screenshot-figure">
+                  <img src="images/lab4.png" alt="Lab 4 HomeScreen and Workout Screen">
+                  <figcaption>Lab 4: Home &amp; Workout screens</figcaption>
+                </figure>
+                <figure class="screenshot-figure">
+                  <img src="images/lab4_1.png" alt="Lab 4 Profile Screen and Today Log Screen">
+                  <figcaption>Lab 4: Profile &amp; Today Log screens</figcaption>
+                </figure>
+              </div>
               <div class="reflection-box">
                 <strong>Reflection</strong>
                 Lab 4 showed me how to connect multiple screens cleanly with Jetpack Compose Navigation without messy intents. Organizing routes in a dedicated object kept screen transitions predictable and scalable.
@@ -758,6 +817,12 @@
                 <span class="preview-chip">MVVM ViewModel</span>
               </div>
               <p>Implemented offline local storage using Room entities, DAOs, ViewModels, and reactive StateFlows.</p>
+              <div class="screenshot-grid">
+                <figure class="screenshot-figure">
+                  <img src="images/lab5.png" alt="Lab 5 Room Database Screen">
+                  <figcaption>Lab 5: Room SQLite local persistence</figcaption>
+                </figure>
+              </div>
               <div class="reflection-box">
                 <strong>Reflection</strong>
                 In Lab 5, I learned how Room bridges Kotlin data classes with SQLite so user records persist across app restarts. Verifying live table rows in Android Studio's Database Inspector cemented my understanding of MVVM data flow.
@@ -809,6 +874,16 @@
               <p>
                 <strong>Problem Statement:</strong> Many university students struggle to monitor daily calorie intake, hydration, BMI, and workout habits consistently because existing apps feel cluttered or overwhelming.
               </p>
+              <div class="screenshot-grid">
+                <figure class="screenshot-figure">
+                  <img src="images/project1.png" alt="Project 1 Home, Workout, and Profile Screens">
+                  <figcaption>Project 1: Home, Workout &amp; Profile screens</figcaption>
+                </figure>
+                <figure class="screenshot-figure">
+                  <img src="images/project1_1.png" alt="Project 1 Today's Log and BMI Calculator">
+                  <figcaption>Project 1: Today's Log &amp; BMI Calculator</figcaption>
+                </figure>
+              </div>
               <div class="reflection-box">
                 <strong>Lessons Learned</strong>
                 Building Project 1 taught me how to unify multiple interactive screens under a single MVVM ViewModel and cohesive Material 3 theme. Designing clear visual feedback—such as calorie rings and instant BMI categorization—made daily health tracking intuitive.
@@ -846,6 +921,12 @@
               <p>
                 <strong>Problem Statement:</strong> Manual calorie logging is slow and error-prone when packaged foods require typing nutritional labels by hand, and users lack peer motivation to sustain healthy eating habits.
               </p>
+              <div class="screenshot-grid">
+                <figure class="screenshot-figure">
+                  <img src="images/project2.png" alt="Project 2 AuraHealth v2 All Screens">
+                  <figcaption>Project 2: Complete AuraHealth v2 flow (Barcode Scan, API Result, Food Log &amp; Wellness Community)</figcaption>
+                </figure>
+              </div>
               <div class="reflection-box">
                 <strong>Lessons Learned</strong>
                 Integrating CameraX and ML Kit barcode scanning with Retrofit and the OpenFoodFacts REST API taught me how hardware sensors and live web services work asynchronously via Kotlin Coroutines. Combining Room offline persistence for the Food Log with Firebase Firestore for the real-time Wellness Community showed me how to architect hybrid local-and-cloud mobile apps.
@@ -950,13 +1031,8 @@
   </main>
 
   <footer>
-    <p><strong>Adlina (A216479)</strong> • Mobile Programming e-Portfolio (UKM) • 2026</p>
-    <p>
-      Source Code Repository:
-      <a href="https://github.com/adlinadel04/AURAHEALTH" target="_blank" rel="noopener noreferrer">
-        github.com/adlinadel04/AURAHEALTH
-      </a>
-    </p>
+    <p>&copy; 2026 Siti Nur Adlina Binti Abdul Aziz (A216479) — TM2213 Mobile Programming e-Portfolio</p>
+    <p>Hosted on GitHub Pages | <a href="https://github.com/adlinadel04/AURAHEALTH" target="_blank" rel="noopener noreferrer">AuraHealth Repository</a></p>
   </footer>
 
 </body>
